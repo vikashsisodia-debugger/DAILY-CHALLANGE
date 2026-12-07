@@ -1,0 +1,35 @@
+class Solution {
+    Integer[][] dp;
+    public int minimumBuckets(String str) {
+        int n = str.length();
+        dp = new Integer[n][2];
+        int ans = solve(str,0,0);
+        return ans == Integer.MAX_VALUE ? -1 : ans;
+    }
+    int solve(String str,int i,int prevFood) {
+        if(i >= str.length()) {
+            return 0;
+        }
+        if(dp[i][prevFood] != null) return dp[i][prevFood];
+        char ch = str.charAt(i);
+        int ans = Integer.MAX_VALUE;
+        if(ch == '.') {
+            int skip = solve(str, i + 1, 0);
+            int take = solve(str, i + 1, 1);
+            if(take != Integer.MAX_VALUE) {take += 1;}
+            return dp[i][prevFood] = Math.min(skip,take);
+        }
+        if(prevFood == 1) {
+            /*Means Mere Ko Food Mil Chuka He*/
+            return dp[i][prevFood] = solve(str, i + 1, 0);
+        }else{
+            /*Means Mere Ko Food Lena Hoga*/
+            if(i + 1 < str.length() && str.charAt(i + 1) == '.') {
+                int take = solve(str, i + 2, 1);
+                if(take != Integer.MAX_VALUE) {take += 1;}
+                return dp[i][prevFood] = take;
+            }
+        }
+        return dp[i][prevFood] = Integer.MAX_VALUE;
+    }
+}
